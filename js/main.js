@@ -101,13 +101,35 @@ form.addEventListener('input', event => {
   statusMessage.replaceChildren();
 });
 
+async function sendContactEmail(payload) {
+  const viaFormSubmit = form.dataset.provider === 'formsubmit';
+  const data = viaFormSubmit
+    ? { ...payload, _subject: '[Portfolio] ' + payload.subject }
+    : payload;
+  const response = await fetch(form.action, {
+    method: 'POST',
+    headers: { 'Content-Type': 'application/json', Accept: 'application/json' },
+    body: JSON.stringify(data),
+    signal: AbortSignal.timeout(20000),
+  });
+  const result = await response.json();
+  if (!viaFormSubmit) return { ok: response.ok && result.ok, error: result.error };
+  if (/activat|confirm your email/i.test(result.message || '')) {
+    return { ok: false, error: 'Email activation is pending. Please use WhatsApp for now.' };
+  }
+  return { ok: response.ok && String(result.success) === 'true' };
+}
+
 form.addEventListener('submit', async event => {
   event.preventDefault();
   if (submitButton.disabled) return;
 
   const payload = {};
   for (const [field, value] of new FormData(form)) {
-    if (field === 'website' && !value) continue;
+    if (field === '_honey') {
+      if (value) return;
+      continue;
+    }
     payload[field] = value.trim();
     if (!payload[field]) {
       form.elements.namedItem(field).setCustomValidity('Please fill out this field.');
@@ -125,14 +147,8 @@ form.addEventListener('submit', async event => {
   buttons.forEach(button => { button.disabled = true; });
   submitButton.querySelector('span').textContent = 'Sending…';
   try {
-    const response = await fetch(form.action, {
-      method: 'POST',
-      headers: { 'Content-Type': 'application/json' },
-      body: JSON.stringify(payload),
-      signal: AbortSignal.timeout(20000),
-    });
-    const result = await response.json();
-    if (response.ok && result.ok) {
+    const result = await sendContactEmail(payload);
+    if (result.ok) {
       statusMessage.textContent = 'Message sent. Thank you for reaching out!';
       const current = new FormData(form);
       if (Object.keys(payload).every(key => current.get(key).trim() === payload[key])) {

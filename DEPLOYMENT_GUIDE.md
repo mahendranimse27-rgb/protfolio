@@ -40,6 +40,8 @@ For a fresh copy, choose **Git: Clone** from the VS Code command palette and use
 
 ## Contact form
 
-**Send message** posts the form to the portfolio’s contact endpoint. It forwards messages to the public inbox through FormSubmit. Confirm the activation link from FormSubmit once for the production domain. **WhatsApp** opens a chat with the entered details for the visitor to review and send.
+**Send message** submits an email through FormSubmit from the visitor’s browser. Confirm the activation link from FormSubmit once for the production domain. **WhatsApp** opens a chat with the entered details for the visitor to review and send.
+
+To use Gmail instead, save a Google app password for the public inbox as a sensitive Production variable named `GMAIL_APP_PASSWORD` in Vercel and redeploy. The build switches the form to the local API automatically. Keep the password out of the repository.
 
 [Vercel for GitHub](https://vercel.com/docs/git/vercel-for-github)

@@ -1,35 +1,7 @@
-const recipient = 'mahendranimse27@gmail.com';
-const site = 'https://mahendranimse27-rgb-protfolio.vercel.app';
-const limits = { name: 100, email: 254, subject: 180, message: 5000 };
+const nodemailer = require('nodemailer');
 
-async function forwardMessage({ name, email, subject, message }) {
-  const response = await fetch('https://formsubmit.co/ajax/' + recipient, {
-    method: 'POST',
-    headers: {
-      'Content-Type': 'application/json',
-      Accept: 'application/json',
-      Origin: site,
-      Referer: site + '/',
-    },
-    body: JSON.stringify({
-      name, email, subject, message,
-      _subject: '[Portfolio] ' + subject,
-      _template: 'table',
-    }),
-    signal: AbortSignal.timeout(15000),
-  });
-  const body = await response.text();
-  if (!response.headers.get('content-type')?.includes('json')) {
-    console.error('FormSubmit returned a non-JSON response', response.status);
-    return 'unavailable';
-  }
-  const result = JSON.parse(body);
-  if (/activat|confirm your email/i.test(result.message || '')) return 'activation';
-  if (response.ok && String(result.success) === 'true') return 'sent';
-  const reason = /captcha|spam|rate limit|disabled|blocked|domain|invalid|ajax|referrer/i.exec(result.message)?.[0];
-  console.error('FormSubmit rejected submission', response.status, reason || 'unknown');
-  return 'unavailable';
-}
+const recipient = 'mahendranimse27@gmail.com';
+const limits = { name: 100, email: 254, subject: 180, message: 5000 };
 
 module.exports = async function contact(req, res) {
   if (req.method !== 'POST') {
@@ -37,7 +9,7 @@ module.exports = async function contact(req, res) {
     return res.status(405).json({ error: 'Use POST to send a message.' });
   }
 
-  if (!req.headers['content-type']?.startsWith('application/json') || req.body?.website) {
+  if (!req.headers['content-type']?.startsWith('application/json') || req.body?._honey) {
     return res.status(400).json({ error: 'Invalid form submission.' });
   }
   const fields = {};
@@ -53,15 +25,29 @@ module.exports = async function contact(req, res) {
     return res.status(400).json({ error: 'Please check your name, email and subject.' });
   }
 
+  const password = process.env.GMAIL_APP_PASSWORD?.replace(/\s/g, '');
+  if (!password) {
+    return res.status(503).json({ error: 'Email setup is pending. Please use WhatsApp for now.' });
+  }
+
+  const mailer = nodemailer.createTransport({
+    service: 'gmail',
+    auth: { user: recipient, pass: password },
+    connectionTimeout: 8000,
+    greetingTimeout: 5000,
+    socketTimeout: 12000,
+  });
   try {
-    const delivery = await forwardMessage(fields);
-    if (delivery === 'sent') return res.json({ ok: true });
-    if (delivery === 'activation') {
-      return res.status(503).json({ error: 'Email activation is pending. Please use WhatsApp for now.' });
-    }
+    const receipt = await mailer.sendMail({
+      from: `"Portfolio Contact" <${recipient}>`,
+      to: recipient,
+      replyTo: fields.email,
+      subject: '[Portfolio] ' + fields.subject,
+      text: `From: ${fields.name} <${fields.email}>\n\n${fields.message}`,
+    });
+    if (receipt.accepted.length) return res.json({ ok: true });
   } catch (error) {
-    // Keep visitor details out of logs. Retrying automatically could duplicate messages.
-    console.error('FormSubmit request failed', error.cause?.code || error.name);
+    console.error('Portfolio mail delivery failed', error.code);
   }
   return res.status(502).json({ error: 'Email delivery could not be confirmed. Please try WhatsApp.' });
 };
