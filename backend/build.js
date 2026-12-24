@@ -3,6 +3,7 @@ const path = require('node:path');
 
 // Only files listed here are public. Vercel builds api/contact.js separately.
 const files = [
+  'index.html',
   'css/style.css',
   'css/dm-sans.woff2',
   'css/dm-sans-LICENSE.txt',
@@ -16,10 +17,3 @@ for (const file of files) {
   fs.mkdirSync(path.dirname(destination), { recursive: true });
   fs.copyFileSync(path.join(__dirname, '..', file), destination);
 }
-
-// Enable server delivery only after mail is configured in Vercel.
-let page = fs.readFileSync(path.join(__dirname, '..', 'index.html'), 'utf8');
-if (process.env.EMAIL_USER && process.env.EMAIL_PASS) {
-  page = page.replace('data-delivery="mailto"', 'data-delivery="server"');
-}
-fs.writeFileSync(path.join(__dirname, '..', 'dist', 'index.html'), page);

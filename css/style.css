@@ -437,7 +437,15 @@ input, textarea {
   font-weight: 400;
 }
 textarea { resize: vertical; }
+form input[hidden] { display: none; }
+.contact-actions { display: flex; flex-wrap: wrap; gap: 12px; }
+.contact-actions .outline svg { color: var(--accent); }
+.delivery-note { font-size: .87rem; margin-top: -8px; }
 button:disabled { opacity: .6; cursor: wait; }
+@media (max-width: 520px) {
+  .contact-actions { width: 100%; gap: 8px; }
+  .contact-actions .button { flex: 1 0 auto; padding-inline: 12px; min-height: 46px; gap: 6px; font-size: .88rem; }
+}
 form p:empty { display: none; }
 form p a { text-decoration: underline; }
 footer { justify-content: space-between; padding-block: 32px; font-size: .92rem; }

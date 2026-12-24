@@ -1,4 +1,27 @@
-const nodemailer = require('nodemailer');
+const recipient = 'mahendranimse27@gmail.com';
+const site = 'https://mahendranimse27-rgb-protfolio.vercel.app';
+const limits = { name: 100, email: 254, subject: 180, message: 5000 };
+
+async function forwardMessage({ name, email, subject, message }) {
+  const response = await fetch('https://formsubmit.co/ajax/' + recipient, {
+    method: 'POST',
+    headers: {
+      'Content-Type': 'application/json',
+      Accept: 'application/json',
+      Origin: site,
+      Referer: site + '/',
+    },
+    body: JSON.stringify({
+      name, email, subject, message,
+      _subject: '[Portfolio] ' + subject,
+      _template: 'table',
+    }),
+    signal: AbortSignal.timeout(15000),
+  });
+  const result = await response.json();
+  if (/activat|confirm your email/i.test(result.message || '')) return 'activation';
+  return response.ok && String(result.success) === 'true' ? 'sent' : 'unavailable';
+}
 
 module.exports = async function contact(req, res) {
   if (req.method !== 'POST') {
@@ -6,40 +29,30 @@ module.exports = async function contact(req, res) {
     return res.status(405).json({ error: 'Use POST to send a message.' });
   }
 
-  const { name, email, subject, message } = req.body || {};
-  if (![name, email, subject, message].every(value => typeof value === 'string' && value.trim())) {
-    return res.status(400).json({ error: 'All fields are required.' });
+  if (!req.headers['content-type']?.startsWith('application/json') || req.body?.website) {
+    return res.status(400).json({ error: 'Invalid form submission.' });
   }
-  if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) {
-    return res.status(400).json({ error: 'Invalid email address.' });
-  }
-
-  // Report success only after the mail service accepts the message.
-  if (process.env.EMAIL_USER && process.env.EMAIL_PASS) {
-    try {
-      const transporter = nodemailer.createTransport({
-        service: 'gmail',   // change if using SMTP other than Gmail
-        auth: {
-          user: process.env.EMAIL_USER,
-          pass: process.env.EMAIL_PASS,  // use an App Password for Gmail
-        },
-      });
-
-      await transporter.sendMail({
-        from:    `"Portfolio Contact" <${process.env.EMAIL_USER}>`,
-        to:      process.env.EMAIL_TO || process.env.EMAIL_USER,
-        replyTo: email,
-        subject: `[Portfolio] ${subject}`,
-        text: `From: ${name} <${email}>\n\n${message}`,
-      });
-
-      console.log(`[contact] Email sent from ${email}`);
-      return res.json({ ok: true, message: 'Email sent.' });
-    } catch (err) {
-      console.error('[contact] Email error:', err.message);
-      return res.status(500).json({ error: 'Email delivery failed. Please try again.' });
+  const fields = {};
+  for (const [key, maxLength] of Object.entries(limits)) {
+    const value = req.body?.[key];
+    if (typeof value !== 'string' || !value.trim() || value.length > maxLength) {
+      return res.status(400).json({ error: 'Please check the ' + key + ' field.' });
     }
+    fields[key] = value.trim();
+  }
+  if (!/^[^\s@<>,;]+@[^\s@<>,;]+\.[^\s@<>,;]+$/.test(fields.email) ||
+      /[\r\n\0]/.test(fields.name + fields.subject + fields.email)) {
+    return res.status(400).json({ error: 'Please check your name, email and subject.' });
   }
 
-  return res.status(503).json({ error: 'Email delivery is unavailable.' });
+  try {
+    const delivery = await forwardMessage(fields);
+    if (delivery === 'sent') return res.json({ ok: true });
+    if (delivery === 'activation') {
+      return res.status(503).json({ error: 'Email activation is pending. Please use WhatsApp for now.' });
+    }
+  } catch {
+    // Keep visitor details out of logs and avoid retrying a potentially accepted message.
+  }
+  return res.status(502).json({ error: 'Email delivery could not be confirmed. Please try WhatsApp.' });
 };

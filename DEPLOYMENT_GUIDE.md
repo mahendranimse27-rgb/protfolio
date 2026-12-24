@@ -14,7 +14,7 @@ Choose **File → Open Folder** and select the portfolio folder containing `inde
 | `images/mahendra.jpg` | Profile photo. The outline in `index.html` follows this photo. |
 | `Mahendra-Nimse-Resume.pdf` | Replace with a public résumé using the same filename |
 | `backend/build.js` | List of files included in the production website. Add any new public images here. |
-| `api/contact.js` | Optional server email delivery |
+| `api/contact.js` | Contact form validation and email delivery |
 
 ## Preview changes on your computer
 
@@ -40,8 +40,6 @@ For a fresh copy, choose **Git: Clone** from the VS Code command palette and use
 
 ## Contact form
 
-**Open email app** creates a draft on the visitor’s device. The visitor sends the message from their own email app. The contact section also lists the email address directly.
-
-For optional server delivery later, open **Vercel → Project → Settings → Environment Variables**. Set `EMAIL_USER` to your Gmail address and `EMAIL_PASS` to a Gmail app password for Production. Set `EMAIL_TO` only if messages should go to another inbox. Keep these values in the environment settings. Redeploy to enable **Send message**. The build uses the presence of the two required variables to switch modes.
+**Send message** posts the form to the portfolio’s contact endpoint. It forwards messages to the public inbox through FormSubmit. Confirm the activation link from FormSubmit once for the production domain. **WhatsApp** opens a chat with the entered details for the visitor to review and send.
 
 [Vercel for GitHub](https://vercel.com/docs/git/vercel-for-github)

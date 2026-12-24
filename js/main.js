@@ -70,9 +70,6 @@ const form = document.getElementById('contactForm');
 const statusMessage = form.querySelector('[role="status"]');
 const submitButton = form.querySelector('button');
 const subjectField = form.elements.namedItem('subject');
-const serverDelivery = form.dataset.delivery === 'server' && location.protocol !== 'file:';
-if (serverDelivery) submitButton.querySelector('span').textContent = 'Send message';
-
 document.querySelectorAll('.project details a[href="#contact"]').forEach(link => {
   link.addEventListener('click', () => {
     const project = link.closest('article').querySelector('h3').textContent;
@@ -84,17 +81,19 @@ document.querySelectorAll('.project details a[href="#contact"]').forEach(link =>
   });
 });
 
-function emailDraft({ name, email, subject, message }) {
-  const address = document.querySelector('.contacts a[href^="mailto:"]').href;
-  const body = encodeURIComponent(`${message}\n\n${name}\n${email}`);
-  return `${address}?subject=${encodeURIComponent(subject)}&body=${body}`;
-}
+function openWhatsApp({ name, email, subject, message }) {
+  const phone = document.querySelector('.contacts a[href^="tel:"]').href.replace(/\D/g, '');
+  const text = [subject, message, name, email].join('\n\n');
+  const url = new URL('https://wa.me/' + phone);
+  url.searchParams.set('text', text);
+  window.open(url.href, '_blank', 'noopener,noreferrer');
 
-function showEmailFallback(payload) {
-  const draft = document.createElement('a');
-  draft.href = emailDraft(payload);
-  draft.textContent = 'Open an email draft';
-  statusMessage.replaceChildren('Delivery could not be confirmed. ', draft, ' to send it directly.');
+  const link = document.createElement('a');
+  link.href = url.href;
+  link.target = '_blank';
+  link.rel = 'noopener noreferrer';
+  link.textContent = 'Open WhatsApp';
+  statusMessage.replaceChildren('Tap Send in WhatsApp to finish. ', link);
 }
 
 form.addEventListener('input', event => {
@@ -108,6 +107,7 @@ form.addEventListener('submit', async event => {
 
   const payload = {};
   for (const [field, value] of new FormData(form)) {
+    if (field === 'website' && !value) continue;
     payload[field] = value.trim();
     if (!payload[field]) {
       form.elements.namedItem(field).setCustomValidity('Please fill out this field.');
@@ -116,16 +116,16 @@ form.addEventListener('submit', async event => {
     }
   }
 
-  if (!serverDelivery) {
-    statusMessage.textContent = 'Send the draft in your email app. If it didn’t open, email mahendranimse27@gmail.com directly.';
-    location.href = emailDraft(payload);
+  if (event.submitter?.value === 'whatsapp') {
+    openWhatsApp(payload);
     return;
   }
 
-  submitButton.disabled = true;
-  statusMessage.textContent = 'Sending…';
+  const buttons = form.querySelectorAll('button');
+  buttons.forEach(button => { button.disabled = true; });
+  submitButton.querySelector('span').textContent = 'Sending…';
   try {
-    const response = await fetch('/api/contact', {
+    const response = await fetch(form.action, {
       method: 'POST',
       headers: { 'Content-Type': 'application/json' },
       body: JSON.stringify(payload),
@@ -138,14 +138,13 @@ form.addEventListener('submit', async event => {
       if (Object.keys(payload).every(key => current.get(key).trim() === payload[key])) {
         form.reset();
       }
-    } else if (response.status === 400) {
-      statusMessage.textContent = result.error;
     } else {
-      showEmailFallback(payload);
+      statusMessage.textContent = result.error || 'Email unavailable. Please try WhatsApp.';
     }
   } catch {
-    showEmailFallback(payload);
+    statusMessage.textContent = 'Delivery could not be confirmed. Your message is still here. Please try WhatsApp.';
   } finally {
-    submitButton.disabled = false;
+    buttons.forEach(button => { button.disabled = false; });
+    submitButton.querySelector('span').textContent = 'Send message';
   }
 });
