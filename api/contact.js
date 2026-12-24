@@ -18,9 +18,17 @@ async function forwardMessage({ name, email, subject, message }) {
     }),
     signal: AbortSignal.timeout(15000),
   });
-  const result = await response.json();
+  const body = await response.text();
+  if (!response.headers.get('content-type')?.includes('json')) {
+    console.error('FormSubmit returned a non-JSON response', response.status);
+    return 'unavailable';
+  }
+  const result = JSON.parse(body);
   if (/activat|confirm your email/i.test(result.message || '')) return 'activation';
-  return response.ok && String(result.success) === 'true' ? 'sent' : 'unavailable';
+  if (response.ok && String(result.success) === 'true') return 'sent';
+  const reason = /captcha|spam|rate limit|disabled|blocked|domain|invalid|ajax|referrer/i.exec(result.message)?.[0];
+  console.error('FormSubmit rejected submission', response.status, reason || 'unknown');
+  return 'unavailable';
 }
 
 module.exports = async function contact(req, res) {
@@ -51,8 +59,9 @@ module.exports = async function contact(req, res) {
     if (delivery === 'activation') {
       return res.status(503).json({ error: 'Email activation is pending. Please use WhatsApp for now.' });
     }
-  } catch {
-    // Keep visitor details out of logs and avoid retrying a potentially accepted message.
+  } catch (error) {
+    // Keep visitor details out of logs. Retrying automatically could duplicate messages.
+    console.error('FormSubmit request failed', error.cause?.code || error.name);
   }
   return res.status(502).json({ error: 'Email delivery could not be confirmed. Please try WhatsApp.' });
 };
