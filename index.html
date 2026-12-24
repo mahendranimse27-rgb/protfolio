@@ -1,399 +1,394 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="en" data-theme="light">
 <head>
-  <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Mahendra Nimse | Embedded Systems & IoT Engineer</title>
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link href="https://fonts.googleapis.com/css2?family=Syne:wght@400;600;700;800&family=DM+Sans:ital,wght@0,300;0,400;0,500;1,300&display=swap" rel="stylesheet">
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Mahendra Nimse | AI/ML, Data Science &amp; Embedded Systems</title>
+  <meta name="description" content="Explore Mahendra Nimse’s work in AI and machine learning, data science and embedded systems, from biomass prediction and emissions analysis to automotive CAN networks and IoT.">
+  <link rel="preload" href="css/dm-sans.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="stylesheet" href="css/style.css">
+  <script src="js/main.js" defer></script>
 </head>
 <body>
+  <svg class="symbols" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+    <defs>
+      <symbol id="arrow" viewBox="0 0 24 24"><path d="M4 12h16m-7-7 7 7-7 7"/></symbol>
+      <symbol id="external" viewBox="0 0 24 24"><path d="M5 19 19 5M6 5h13v13"/></symbol>
+      <symbol id="download" viewBox="0 0 24 24"><path d="M12 3v12m-5-5 5 5 5-5M4 15v4a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-4"/></symbol>
+      <symbol id="pin" viewBox="0 0 24 24"><path d="M20 10c0 6-8 12-8 12S4 16 4 10a8 8 0 1 1 16 0Z"/><circle cx="12" cy="10" r="2.8"/></symbol>
+      <symbol id="mail" viewBox="0 0 24 24"><rect x="2" y="4.5" width="20" height="15" rx="2.5"/><path d="m3 6 9 7 9-7"/></symbol>
+      <symbol id="phone" viewBox="0 0 24 24"><path d="M7 3H4Q2 3 3 8c1 6 7 12 13 13q5 1 5-1v-3q0-1-1-1.5l-4-1.6-2.3 2.2a17 17 0 0 1-5.8-5.8L10.1 8 8.5 4Q8 3 7 3Z"/></symbol>
+      <symbol id="linkedin" viewBox="0 0 24 24">
+        <rect x="2" y="2" width="20" height="20" rx="2.5" fill="currentColor" stroke="none"/>
+        <g fill="var(--paper)" stroke="none"><circle cx="7" cy="7" r="1.55"/><path d="M5.6 10h2.8v8.4H5.6zm5 0h2.7v1.2c1.45-2.5 5.7-2 5.7 2.15v5.05h-2.85v-4.7c0-2.25-2.8-2.1-2.8.05v4.65H10.6Z"/></g>
+      </symbol>
+      <symbol id="chip" viewBox="0 0 24 24">
+        <rect x="5" y="5" width="14" height="14" rx="2"/><rect x="9" y="9" width="6" height="6" rx=".6"/>
+        <path d="M8 2v3m4-3v3m4-3v3M8 19v3m4-3v3m4-3v3M2 8h3m-3 4h3m-3 4h3m14-8h3m-3 4h3m-3 4h3"/>
+      </symbol>
+      <symbol id="code" viewBox="0 0 24 24"><path d="m6 7-5 5 5 5m12-10 5 5-5 5M14.5 4l-5 16"/></symbol>
+      <symbol id="signal" viewBox="0 0 24 24"><path d="M1 12h5l3-9 5 18 4-12 2 3h3"/></symbol>
+      <symbol id="moon" viewBox="0 0 24 24"><path d="M20.8 14A9 9 0 0 1 10 3.2 9 9 0 1 0 20.8 14Z"/></symbol>
+      <symbol id="sun" viewBox="0 0 24 24"><circle cx="12" cy="12" r="4"/><path d="M12 2v2m0 16v2M2 12h2m16 0h2M5 5l1.4 1.4m11.2 11.2L19 19M5 19l1.4-1.4M17.6 6.4 19 5"/></symbol>
+      <!-- Portrait outline in the source photo's 1254 × 1254 coordinates. -->
+      <clipPath id="silhouette" clipPathUnits="objectBoundingBox">
+        <path transform="scale(.000797448 .000797448)" d="
+          M82 1254 L120 1088 Q153 916 175 818 Q185 785 211 784
+          L464 681 Q495 655 512 621 L526 601 L524 531
+          Q495 506 485 461 Q456 483 437 391 Q422 322 458 352
+          L440 300 Q408 312 411 278 Q393 216 453 137
+          Q494 73 570 62 Q630 40 691 74 Q782 81 808 180
+          Q819 222 790 328 Q831 277 826 367 Q811 467 773 427
+          Q766 487 755 509 L758 580 L784 602 Q819 648 851 667
+          L1141 769 Q1181 770 1184 872 L1254 1142 V1254 Z"/>
+      </clipPath>
+    </defs>
+  </svg>
 
-  <!-- ── NAV ── -->
-  <nav id="navbar">
-    <div class="nav-inner">
-      <a href="#home" class="nav-logo">MN<span class="dot">.</span></a>
-      <ul class="nav-links">
-        <li><a href="#home">Home</a></li>
-        <li><a href="#about">About</a></li>
-        <li><a href="#skills">Skills</a></li>
-        <li><a href="#projects">Projects</a></li>
-        <li><a href="#education">Education</a></li>
-        <li><a href="#contact">Contact</a></li>
-      </ul>
-      <button class="hamburger" id="hamburger" aria-label="Toggle menu">
-        <span></span><span></span><span></span>
-      </button>
-    </div>
-  </nav>
+  <header>
+    <nav class="wrap" aria-label="Main">
+      <a class="logo" href="#home" aria-label="Mahendra Nimse home">MN<span>.</span></a>
+      <div id="menu">
+        <a href="#home" aria-current="location">Home</a>
+        <a href="#about">About</a>
+        <a href="#projects">Projects</a>
+        <a href="#skills">Skills</a>
+        <a href="#education">Experience</a>
+      </div>
+      <div class="nav-actions">
+        <button class="theme" aria-label="Dark mode" aria-pressed="false">
+          <svg><use href="#moon"/></svg><svg><use href="#sun"/></svg>
+        </button>
+        <a class="button talk" href="#contact">Let’s talk <svg><use href="#external"/></svg></a>
+        <button class="menu-toggle" aria-label="Menu" aria-expanded="false" aria-controls="menu"><span></span><span></span></button>
+      </div>
+    </nav>
+  </header>
 
-  <!-- ── HERO ── -->
-  <section id="home" class="hero">
-    <div class="hero-bg">
-      <div class="grid-lines"></div>
-      <div class="glow g1"></div>
-      <div class="glow g2"></div>
-    </div>
-    <div class="hero-content">
-      <p class="hero-tag">Electronics & Telecommunication Engineer</p>
-      <h1 class="hero-name">Mahendra<br><span>Nimse</span></h1>
-      <p class="hero-sub">Embedded Systems · IoT · Automotive Electronics · Firmware</p>
-      <div class="hero-btns">
-        <a href="#projects" class="btn-primary">View Projects</a>
-        <a href="#contact" class="btn-outline">Hire Me</a>
-      </div>
-      <div class="hero-socials">
-        <a href="https://in.linkedin.com/in/mahendra-nimse-1070b222a" target="_blank" title="LinkedIn">
-          <svg viewBox="0 0 24 24" fill="currentColor"><path d="M16 8a6 6 0 0 1 6 6v7h-4v-7a2 2 0 0 0-2-2 2 2 0 0 0-2 2v7h-4v-7a6 6 0 0 1 6-6z"/><rect x="2" y="9" width="4" height="12"/><circle cx="4" cy="4" r="2"/></svg>
-        </a>
-        <a href="mailto:mahendranimse27@gmail.com" title="Email">
-          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="2" y="4" width="20" height="16" rx="2"/><path d="m22 7-10 7L2 7"/></svg>
-        </a>
-        <a href="tel:+919307239065" title="Phone">
-          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07A19.5 19.5 0 0 1 4.69 13.6 19.79 19.79 0 0 1 1.62 5.04 2 2 0 0 1 3.59 3H6.6a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L7.91 10.6a16 16 0 0 0 6 6l.81-.81a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"/></svg>
-        </a>
-      </div>
-    </div>
-    <div class="hero-img-wrap">
-      <div class="img-frame">
-        <img src="images/profile.jpeg" alt="Mahendra Nimse" class="profile-img">
-        <div class="img-ring"></div>
-        <div class="img-dot d1"></div>
-        <div class="img-dot d2"></div>
-      </div>
-    </div>
-    <a href="#about" class="scroll-hint">
-      <span>Scroll</span>
-      <div class="scroll-arrow"></div>
-    </a>
-  </section>
-
-  <!-- ── ABOUT ── -->
-  <section id="about" class="about section">
-    <div class="container">
-      <div class="section-label">01 — About</div>
-      <div class="about-grid">
-        <div class="about-text">
-          <h2 class="section-title">Passionate about<br><span>Embedded Intelligence</span></h2>
-          <p>I'm a B.Tech student in Electronics & Telecommunication Engineering at MIT Academy of Engineering, Pune (Expected 2027, CGPA: 7.89/10). I specialize in building intelligent embedded systems — from automotive cybersecurity to smart agriculture IoT.</p>
-          <p>With hands-on experience in STM32, ESP32, CAN protocol, and ML integration, I bridge the gap between hardware and intelligent software. I've completed internships at EduSkills (Microchip/AICTE), AUTOTECH Nashik, and IBM SkillsBuild.</p>
-          <div class="about-chips">
-            <span>Embedded C</span>
-            <span>STM32</span>
-            <span>ESP32</span>
-            <span>CAN Bus</span>
-            <span>Machine Learning</span>
-            <span>IoT</span>
-            <span>PLC/SCADA</span>
-          </div>
+  <main>
+    <section id="home" class="hero wrap">
+      <div class="intro">
+        <p class="availability"><span></span>Available for opportunities</p>
+        <h1>Mahendra<br><span>Nimse.</span></h1>
+        <p class="role">AI/ML, Data Science &amp; Embedded Systems</p>
+        <p class="summary">I predict biomass from images, analyze CO₂ emissions and monitor vehicle networks for unusual activity.</p>
+        <div class="actions">
+          <a class="button primary" href="#projects">View projects <svg><use href="#arrow"/></svg></a>
+          <a class="button outline" href="Mahendra-Nimse-Resume.pdf" download>Download résumé <svg><use href="#download"/></svg></a>
         </div>
-        <div class="about-stats">
-          <div class="stat-card">
-            <div class="stat-num">3+</div>
-            <div class="stat-label">Major Projects</div>
-          </div>
-          <div class="stat-card">
-            <div class="stat-num">3</div>
-            <div class="stat-label">Internships</div>
-          </div>
-          <div class="stat-card">
-            <div class="stat-num">7.89</div>
-            <div class="stat-label">CGPA / 10</div>
-          </div>
-          <div class="stat-card">
-            <div class="stat-num">86%</div>
-            <div class="stat-label">Diploma Score</div>
-          </div>
+        <div class="socials">
+          <a href="https://github.com/mahendranimse27-rgb" target="_blank" rel="noopener" aria-label="GitHub"><svg><use href="#code"/></svg></a>
+          <a href="https://linkedin.com/in/mahendra-nimse-1070b222a" target="_blank" rel="noopener" aria-label="LinkedIn"><svg><use href="#linkedin"/></svg></a>
+          <a href="mailto:mahendranimse27@gmail.com" aria-label="Email Mahendra"><svg><use href="#mail"/></svg></a>
+          <a href="tel:+919307239065" aria-label="Call Mahendra"><svg><use href="#phone"/></svg></a>
+          <span><svg><use href="#pin"/></svg>Pune, India</span>
         </div>
       </div>
-    </div>
-  </section>
+      <div class="art">
+        <div class="disc" aria-hidden="true"></div>
+        <div class="orbit" aria-hidden="true"></div>
+        <svg class="wires" viewBox="0 0 600 600" aria-hidden="true">
+          <g class="tracks">
+            <path d="M220 228 144 152H91l-42-42H10M215 241l-71-71H68M200 245l-56-56h-30l-27 27H25"/>
+            <path d="M215 410H97l-48 48H11M218 427H108l-43 43v29M203 445h-84l-28 28v54"/>
+            <path d="M382 212h69l74-74h45M387 192h57l54-54V94M388 172h49l36-36V66"/>
+            <path d="M444 303h71l32-32h50M453 322h71l32-32h21M446 341h125"/>
+            <path d="M417 443h84l42 42h52M405 460h87l32 32v41M420 477h64l20 20v15"/>
+            <circle cx="10" cy="110" r="5"/><circle cx="68" cy="170" r="4"/><circle cx="25" cy="216" r="5"/>
+            <circle cx="11" cy="458" r="5"/><circle cx="65" cy="499" r="4"/><circle cx="91" cy="527" r="5"/>
+            <circle cx="570" cy="138" r="5"/><circle cx="498" cy="94" r="4"/><circle cx="473" cy="66" r="5"/>
+            <circle cx="597" cy="271" r="5"/><circle cx="577" cy="290" r="4"/><circle cx="571" cy="341" r="5"/>
+            <circle cx="595" cy="485" r="4"/><circle cx="524" cy="533" r="5"/><circle cx="504" cy="512" r="4"/>
+          </g>
+          <g class="pulses">
+            <path pathLength="100" d="M10 110h39l42 42h53l76 76"/>
+            <path pathLength="100" d="M382 212h69l74-74h45"/>
+            <path pathLength="100" d="M11 458h38l48-48h118"/>
+            <path pathLength="100" d="M595 485h-52l-42-42h-84"/>
+          </g>
+          <path class="crosses" d="M162 72h16m-8-8v16M56 341h16m-8-8v16M540 202h16m-8-8v16M449 549h16m-8-8v16"/>
+        </svg>
+        <div class="portrait">
+          <img src="images/mahendra.jpg" width="1254" height="1254" fetchpriority="high" alt="Mahendra Appa Nimse">
+        </div>
+        <div class="floater hardware" aria-hidden="true"><svg><use href="#chip"/></svg></div>
+        <div class="floater analysis" aria-hidden="true">
+          <svg viewBox="0 0 24 24"><path d="M3 21V13m6 8V9m6 12V5m6 16V10"/></svg>
+        </div>
+        <div class="floater firmware" aria-hidden="true"><svg><use href="#code"/></svg></div>
+      </div>
+      <a class="scroll" href="#about"><svg><use href="#arrow"/></svg> Scroll to explore</a>
+    </section>
 
-  <!-- ── SKILLS ── -->
-  <section id="skills" class="skills section">
-    <div class="container">
-      <div class="section-label">02 — Skills</div>
-      <h2 class="section-title">Technical <span>Expertise</span></h2>
-      <div class="skills-grid">
-        <div class="skill-category">
-          <div class="skill-cat-icon">⚙️</div>
-          <h3>Embedded Programming</h3>
-          <div class="skill-tags">
-            <span>Embedded C</span><span>C</span><span>C++</span><span>Python</span>
-          </div>
+    <section id="about" class="band">
+      <div class="wrap split">
+        <div>
+          <h2>About me<span>.</span></h2>
+          <p class="lead">I’m Mahendra Appa Nimse, an electronics and telecommunication engineering student at MIT Academy of Engineering in Pune.</p>
+          <p>At Cloudtales, I helped small language models run on edge devices. At Recruiv, I research companies and organize market data to identify business and staffing needs.</p>
+          <p>My projects bring these interests together. For a vehicle network test bench, I connected CAN controllers, collected messages in real time and used machine learning to flag unusual traffic.</p>
+          <p>I’ve also led a technical project team and served as Management Leader for the GeeksforGeeks student chapter at MIT AoE.</p>
         </div>
-        <div class="skill-category">
-          <div class="skill-cat-icon">🔧</div>
-          <h3>Microcontrollers</h3>
-          <div class="skill-tags">
-            <span>STM32</span><span>ESP32</span><span>Arduino</span><span>MCP2515</span>
-          </div>
-        </div>
-        <div class="skill-category">
-          <div class="skill-cat-icon">📡</div>
-          <h3>Communication Protocols</h3>
-          <div class="skill-tags">
-            <span>UART</span><span>SPI</span><span>I2C</span><span>CAN Bus</span>
-          </div>
-        </div>
-        <div class="skill-category">
-          <div class="skill-cat-icon">🏭</div>
-          <h3>Industrial Automation</h3>
-          <div class="skill-tags">
-            <span>PLC (Siemens)</span><span>Allen Bradley</span><span>SCADA</span><span>HMI</span>
-          </div>
-        </div>
-        <div class="skill-category">
-          <div class="skill-cat-icon">🤖</div>
-          <h3>AI / Machine Learning</h3>
-          <div class="skill-tags">
-            <span>Random Forest</span><span>KNN</span><span>Scikit-learn</span><span>Flask</span>
-          </div>
-        </div>
-        <div class="skill-category">
-          <div class="skill-cat-icon">🛠️</div>
-          <h3>Tools & IDEs</h3>
-          <div class="skill-tags">
-            <span>STM32CubeIDE</span><span>MATLAB</span><span>Simulink</span><span>Git</span>
-          </div>
+        <div class="education">
+          <h3><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M2 8 12 3l10 5-10 5Zm4 3v6q6 5 12 0v-6m4-3v8"/></svg>Education</h3>
+          <article>
+            <small>2023 – 2027 (expected)</small>
+            <h4>B.Tech in Electronics &amp; Telecommunication Engineering</h4>
+            <p>MIT Academy of Engineering, Pune</p>
+            <strong>7.92 / 10 CGPA</strong>
+          </article>
+          <article>
+            <small>2024</small>
+            <h4>Diploma in Electrical Engineering</h4>
+            <p>MET Institute Polytechnic, Nashik · MSBTE</p>
+            <strong>86% overall</strong>
+          </article>
+          <article>
+            <small>2021</small>
+            <h4>10th grade · Secondary School Certificate (SSC)</h4>
+            <p>Abhinav Adharsh Marathi High School, Nashik</p>
+            <strong>72.44% overall</strong>
+          </article>
         </div>
       </div>
+    </section>
 
-      <!-- Language logos -->
-      <div class="lang-showcase">
-        <div class="lang-card">
-          <img src="images/cpp.png" alt="C++">
-          <span>C++</span>
-        </div>
-        <div class="lang-card">
-          <img src="images/java.png" alt="Java">
-          <span>Java</span>
-        </div>
-        <div class="lang-card lang-card-text">
-          <div class="lang-letter">C</div>
-          <span>Embedded C</span>
-        </div>
-        <div class="lang-card lang-card-text">
-          <div class="lang-letter" style="color:#3572A5">Py</div>
-          <span>Python</span>
-        </div>
+    <section id="projects" class="wrap section">
+      <div class="section-heading">
+        <h2>Selected projects<span>.</span></h2>
+        <a href="https://github.com/mahendranimse27-rgb" target="_blank" rel="noopener">GitHub <svg><use href="#external"/></svg></a>
       </div>
-    </div>
-  </section>
-
-  <!-- ── PROJECTS ── -->
-  <section id="projects" class="projects section">
-    <div class="container">
-      <div class="section-label">03 — Projects</div>
-      <h2 class="section-title">Featured <span>Work</span></h2>
       <div class="projects-grid">
-
-        <div class="project-card featured">
-          <div class="project-badge">Featured</div>
-          <div class="project-period">Aug 2025 – May 2026</div>
-          <h3>Intrusion Detection System for CAN Bus</h3>
-          <p>Architected an automotive IDS that monitors CAN bus ECU traffic in real time, detecting spoofing, replay, and DoS attacks. Integrated ML anomaly detection (Random Forest, KNN) achieving high accuracy on labeled attack datasets.</p>
-          <div class="project-tech">
-            <span>Embedded C</span><span>MCP2515</span><span>CAN Protocol</span><span>Random Forest</span><span>KNN</span><span>Python</span>
+        <article class="project">
+          <div class="diagram" aria-hidden="true">
+            <svg viewBox="0 0 300 160">
+              <path d="M0 68h54l24-24h50l19 19m-98 59h24l31-31h34M300 90h-51l-27 27h-51l-19-19m104-58h-32l-31 31h-42"/>
+              <circle cx="46" cy="122" r="4"/><circle cx="260" cy="40" r="4"/>
+              <path class="solid" d="M150 25q18 14 47 18v30q0 39-47 63-47-24-47-63V43q29-4 47-18Z"/>
+              <path d="M120 81h17l8-20 11 39 8-19h16"/>
+            </svg>
           </div>
-          <div class="project-highlights">
-            <div class="highlight">✔ Real-time attack detection</div>
-            <div class="highlight">✔ 4-person team lead</div>
-            <div class="highlight">✔ High ML accuracy</div>
+          <div class="project-copy">
+            <small>Aug 2025 – May 2026</small>
+            <h3>CAN Bus Intrusion Detection</h3>
+            <p>I built a test bench to simulate vehicle networks and flag unusual CAN traffic with machine learning.</p>
+            <div class="tags"><span>Embedded C</span><span>ESP8266</span><span>MCP2515</span></div>
+            <details>
+              <summary>Project details</summary>
+              <p>I connected ESP8266 boards to MCP2515 CAN controllers to simulate communication between electronic control units. I collected frames in real time and used Python and scikit-learn to study anomalies in injection, spoofing, fuzzing and denial-of-service scenarios.</p>
+              <p>Team of four · Mentored by Prof. Amit Nagrale</p>
+              <a href="#contact">Ask about this project <svg><use href="#external"/></svg></a>
+            </details>
           </div>
-        </div>
-
-        <div class="project-card">
-          <div class="project-period">Oct 2024 – May 2025</div>
-          <h3>Smart Agriculture Using IoT</h3>
-          <p>Designed an end-to-end IoT irrigation system with ESP32 integrating soil moisture, temperature, and humidity sensors for automated real-time decision-making with low-power operation.</p>
-          <div class="project-tech">
-            <span>ESP32</span><span>Embedded C</span><span>IoT</span><span>UART</span><span>I2C</span><span>ADC</span>
+        </article>
+        <article class="project">
+          <div class="diagram" aria-hidden="true">
+            <svg viewBox="0 0 300 160">
+              <path d="M95 52V27h25m60 0h25v25m0 56v25h-25m-60 0H95v-25M0 80h300"/>
+              <path class="solid" d="M125 105Q101 47 184 47q-1 81-59 58Z"/>
+              <path d="m115 115 51-51m-23 23V70m0 17h18"/>
+            </svg>
           </div>
-          <div class="project-highlights">
-            <div class="highlight">✔ Interrupt-driven ADC</div>
-            <div class="highlight">✔ Reduced manual intervention</div>
+          <div class="project-copy">
+            <small>Feb – Apr 2026</small>
+            <h3>Biomass Prediction System</h3>
+            <p>I built a web app that uses an EfficientNet-B3 computer vision model to predict biomass from images.</p>
+            <div class="tags"><span>PyTorch</span><span>FastAPI</span><span>Next.js</span></div>
+            <details>
+              <summary>Project details</summary>
+              <p>For this solo project, I developed the model in PyTorch and served predictions through FastAPI. I built the interface with Next.js and TypeScript so visitors can try the model in a browser.</p>
+              <a href="https://biomass-prediction-system.vercel.app/" target="_blank" rel="noopener">Open biomass app <svg><use href="#external"/></svg></a>
+              <a href="#contact">Ask about this project <svg><use href="#external"/></svg></a>
+            </details>
           </div>
-        </div>
-
-        <div class="project-card">
-          <div class="project-period">Nov 2025</div>
-          <h3>Carbon Footprint Estimator</h3>
-          <p>Built an ML-based CO₂ emission predictor using Random Forest & KNN, evaluated with MAE and R² metrics, and deployed via Flask API with a Next.js frontend.</p>
-          <div class="project-tech">
-            <span>Python</span><span>Scikit-learn</span><span>Flask</span><span>Next.js</span><span>Random Forest</span>
+        </article>
+        <article class="project">
+          <div class="diagram" aria-hidden="true">
+            <svg viewBox="0 0 300 160">
+              <path d="M0 116h43l47-36 32 10 46-30 45 15 52-35h35"/>
+              <path class="solid" d="M70 131v-24h23v24m24 0v-19h23v19m24 0V86h23v45m24 0V98h23v33"/>
+              <path d="M44 131h212"/>
+              <circle cx="90" cy="80" r="5"/><circle cx="122" cy="90" r="5"/><circle cx="168" cy="60" r="5"/><circle cx="213" cy="75" r="5"/><circle cx="265" cy="40" r="5"/>
+            </svg>
           </div>
-          <div class="project-highlights">
-            <div class="highlight">✔ Full-stack ML deployment</div>
-            <div class="highlight">✔ MAE & R² evaluation</div>
+          <div class="project-copy">
+            <small>Sep 2025 – Jan 2026</small>
+            <h3>Carbon Footprint Estimator</h3>
+            <p>I explored emissions data and compared two models for predicting daily CO₂ emissions.</p>
+            <div class="tags"><span>Python</span><span>scikit-learn</span><span>Flask</span></div>
+            <details>
+              <summary>Project details</summary>
+              <p>I prepared the data, explored patterns and engineered features for Random Forest and k-nearest neighbors (KNN). I used mean absolute error and R² to compare the models, then connected a Flask API to a Next.js interface.</p>
+              <p>Team of two · Mentored by Prof. Nutan Bansode</p>
+              <a href="https://carbonfootprintestimator.vercel.app/" target="_blank" rel="noopener">Open estimator <svg><use href="#external"/></svg></a>
+              <a href="#contact">Ask about this project <svg><use href="#external"/></svg></a>
+            </details>
           </div>
-        </div>
-
+        </article>
+        <article class="project">
+          <div class="diagram" aria-hidden="true">
+            <svg viewBox="0 0 300 160">
+              <path d="M0 82h91l59-53 59 53h91M106 70v60h88V70M138 90v-7a12 12 0 0 1 24 0v7"/>
+              <rect class="solid" x="130" y="90" width="40" height="28" rx="5"/><path d="M150 101v6"/>
+              <circle cx="67" cy="82" r="4"/><circle cx="233" cy="82" r="4"/>
+            </svg>
+          </div>
+          <div class="project-copy">
+            <small>Sep – Oct 2026</small>
+            <h3>Smart Home Access Control</h3>
+            <p>I worked on a prototype that recognizes faces and logs access attempts for a home security system.</p>
+            <div class="tags"><span>OpenCV</span><span>Flask</span><span>SQLite</span></div>
+            <details>
+              <summary>Project details</summary>
+              <p>We used Python and OpenCV for face recognition, Flask for the web interface and SQLite for access logs. Connecting an ESP8266 to a physical lock is a planned step.</p>
+              <p>Team of two · Mentored by Prof. Amit Nagrale</p>
+              <a href="#contact">Ask about this project <svg><use href="#external"/></svg></a>
+            </details>
+          </div>
+        </article>
+        <article class="project">
+          <div class="diagram" aria-hidden="true">
+            <svg viewBox="0 0 300 160">
+              <path d="M0 119h300M69 136h51m61 0h48M150 119V86m0 10Q97 101 95 55q55-2 55 41Zm0-10q0-59 62-54-4 57-62 54Zm0 0 38-34m-38 44-34-25M42 54q22-22 44 0M51 63q13-14 26 0"/>
+              <circle cx="64" cy="72" r="2"/>
+              <path class="solid" d="M246 67q-27 39 0 39t0-39Z"/>
+            </svg>
+          </div>
+          <div class="project-copy">
+            <small>Sep – Dec 2024</small>
+            <h3>Smart Agriculture with IoT</h3>
+            <p>I built a wireless sensor system that helps growers decide when to irrigate their crops.</p>
+            <div class="tags"><span>NodeMCU</span><span>Embedded C</span><span>Simulink</span></div>
+            <details>
+              <summary>Project details</summary>
+              <p>A NodeMCU board gathers readings from a DHT11, a soil moisture probe and an MQ-2 sensor. The board sends readings over Wi-Fi to a MATLAB Simulink dashboard for real-time monitoring.</p>
+              <p>Team of four · Mentored by Dr. Aniket Gundecha</p>
+              <a href="#contact">Ask about this project <svg><use href="#external"/></svg></a>
+            </details>
+          </div>
+        </article>
       </div>
-    </div>
-  </section>
+    </section>
 
-  <!-- ── EDUCATION ── -->
-  <section id="education" class="education section">
-    <div class="container">
-      <div class="section-label">04 — Education & Experience</div>
-      <h2 class="section-title">Journey & <span>Credentials</span></h2>
-      <div class="timeline">
-
-        <div class="timeline-item">
-          <div class="tl-dot"></div>
-          <div class="tl-card">
-            <div class="tl-year">2024 – 2027 (Expected)</div>
-            <h3>B.Tech – Electronics & Telecommunication Engineering</h3>
-            <p class="tl-org">MIT Academy of Engineering, Pune</p>
-            <p class="tl-score">CGPA: 7.89 / 10</p>
-          </div>
+    <section id="skills" class="band">
+      <div class="wrap">
+        <h2>Technical skills<span>.</span></h2>
+        <div class="skills-grid">
+          <article>
+            <svg viewBox="0 0 24 24"><circle cx="12" cy="5" r="3"/><circle cx="5" cy="19" r="3"/><circle cx="19" cy="19" r="3"/><path d="m11 8-5 8m7-8 5 8M8 19h8"/></svg>
+            <h3>AI &amp; machine learning</h3>
+            <p>PyTorch, scikit-learn, OpenCV, computer vision, AI automation, small and large language models, fine-tuning, quantization and retrieval-augmented generation (RAG)</p>
+          </article>
+          <article>
+            <svg><use href="#signal"/></svg>
+            <h3>Data science &amp; analytics</h3>
+            <p>SQL, MySQL, PostgreSQL, SQLite, data cleaning, exploratory data analysis, feature engineering, predictive modeling and visualization with Power BI and Excel</p>
+          </article>
+          <article>
+            <svg><use href="#chip"/></svg>
+            <h3>Embedded systems &amp; IoT</h3>
+            <p>STM32, ESP32, ESP8266, Arduino, MCP2515, CAN bus, UART, SPI, I²C, GPIO, interrupt-driven ADC sampling, timers, DMA and sensor interfacing</p>
+          </article>
+          <article>
+            <svg><use href="#code"/></svg>
+            <h3>Programming &amp; APIs</h3>
+            <p>Python, C, C++, Embedded C, TypeScript, HTML, CSS, Next.js, Flask, FastAPI, REST APIs, Git and GitHub</p>
+          </article>
+          <article>
+            <svg viewBox="0 0 24 24"><rect x="2" y="3" width="20" height="15" rx="2"/><path d="m7 8 3 3-3 3m6 0h4M12 18v3m-5 0h10"/></svg>
+            <h3>Business &amp; data research</h3>
+            <p>Market research, LinkedIn research, lead generation, contact database management, requirements analysis, Google Sheets and technical reporting</p>
+          </article>
+          <article>
+            <svg viewBox="0 0 24 24"><path d="M2 21V4h4v9l8-5v5l8-5v13Zm4-4h1m4 0h1m4 0h1"/></svg>
+            <h3>Industrial automation</h3>
+            <p>Siemens and Allen-Bradley PLCs, ladder logic, SCADA, HMI, motor controllers, industrial IoT, data acquisition, sensor-based irrigation control, MATLAB and Simulink</p>
+          </article>
         </div>
+      </div>
+    </section>
 
-        <div class="timeline-item">
-          <div class="tl-dot"></div>
-          <div class="tl-card">
-            <div class="tl-year">2021 – 2024</div>
-            <h3>Diploma – Electrical Engineering (MSBTE)</h3>
-            <p class="tl-org">MET Institute Polytechnic, Nashik</p>
-            <p class="tl-score">Score: 86%</p>
-          </div>
-        </div>
-
-        <div class="timeline-item internship">
-          <div class="tl-dot"></div>
-          <div class="tl-card">
-            <div class="tl-year">Jun 2025 – Jul 2025</div>
-            <h3>AI & Cloud Computing Intern</h3>
-            <p class="tl-org">IBM SkillsBuild</p>
-            <p>AI, Cloud Computing, IoT, and Cybersecurity modules applied to automation and intelligent systems.</p>
-          </div>
-        </div>
-
-        <div class="timeline-item internship">
-          <div class="tl-dot"></div>
-          <div class="tl-card">
-            <div class="tl-year">Feb 2025</div>
+    <section id="education" class="wrap section split">
+      <div>
+        <h2>Experience<span>.</span></h2>
+        <div class="timeline">
+          <article>
+            <small>Dec 2026 – Present</small>
+            <h3>Business Development &amp; Data Research Intern</h3>
+            <strong>Recruiv</strong>
+            <p>I use LinkedIn and other online sources to research companies and markets. I organize leads and contact records in Excel and Google Sheets and identify business and staffing needs.</p>
+          </article>
+          <article>
+            <small>Jun – Jul 2026</small>
+            <h3>AI &amp; Machine Learning Intern</h3>
+            <strong>Cloudtales LLP</strong>
+            <p>Prepared datasets and fine-tuned small language models. I integrated retrieval-augmented generation and used quantization to optimize inference on edge devices.</p>
+          </article>
+          <article>
+            <small>Jun – Jul 2025</small>
+            <h3>AI &amp; Cloud Computing Intern</h3>
+            <strong>IBM SkillsBuild</strong>
+            <p>Applied coursework in AI, cloud computing, IoT and cybersecurity to automation projects.</p>
+          </article>
+          <article>
+            <small>Feb 2025</small>
             <h3>Embedded System Design Engineer Intern</h3>
-            <p class="tl-org">EduSkills (Microchip / AICTE)</p>
-            <p>Semiconductor architecture, microcontroller peripherals (GPIO, ADC, Timers), IoT system design, and EDA tools.</p>
-          </div>
-        </div>
-
-        <div class="timeline-item internship">
-          <div class="tl-dot"></div>
-          <div class="tl-card">
-            <div class="tl-year">Jun 2023 – Jul 2023</div>
+            <strong>EduSkills · Microchip / AICTE</strong>
+            <p>Analyzed embedded circuits with EDA tools and studied GPIO, ADCs and timers for IoT systems.</p>
+          </article>
+          <article>
+            <small>Jun – Jul 2023</small>
             <h3>Industrial Automation Intern</h3>
-            <p class="tl-org">AUTOTECH Nashik (Autodesk)</p>
-            <p>6-week hands-on training with Siemens PLC, SCADA, and HMI systems; ladder logic for industrial control.</p>
-          </div>
-        </div>
-
-      </div>
-
-      <!-- Certifications -->
-      <div class="certs-section">
-        <h3>Certifications & Leadership</h3>
-        <div class="certs-grid">
-          <div class="cert-card">
-            <div class="cert-icon">🏅</div>
-            <p>Embedded System Developer Virtual Internship</p>
-            <span>Microchip, AICTE</span>
-          </div>
-          <div class="cert-card">
-            <div class="cert-icon">🤖</div>
-            <p>AI Fluency Framework & Foundations</p>
-            <span>Anthropic</span>
-          </div>
-          <div class="cert-card">
-            <div class="cert-icon">📚</div>
-            <p>AI Fluency for Students</p>
-            <span>Anthropic</span>
-          </div>
-          <div class="cert-card">
-            <div class="cert-icon">🎯</div>
-            <p>Management Leader</p>
-            <span>GeeksforGeeks Student Chapter, MIT AoE</span>
-          </div>
+            <strong>AUTOTECH Nashik · Autodesk</strong>
+            <p>During six weeks of training, I programmed Siemens PLCs with ladder logic and used SCADA and HMI systems for real-time process monitoring.</p>
+          </article>
         </div>
       </div>
-    </div>
-  </section>
+      <aside>
+        <h3><svg aria-hidden="true" viewBox="0 0 24 24"><circle cx="12" cy="9" r="7"/><path d="m8 15-1 7 5-3 5 3-1-7m-7-6 2 2 4-4"/></svg>Certifications</h3>
+        <ul>
+          <li>Embedded System Developer Virtual Internship <p>Microchip · AICTE</p></li>
+          <li>AI Fluency Framework &amp; Foundations <p>Anthropic</p></li>
+          <li>AI Fluency for Students <p>Anthropic</p></li>
+          <li>PLC Automation</li>
+        </ul>
+        <h3><svg aria-hidden="true"><use href="#code"/></svg>Tools &amp; teamwork</h3>
+        <ul>
+          <li>Development and testing<p>STM32CubeIDE, Arduino IDE, VS Code, Linux, EDA tools, debugging and testing</p></li>
+          <li>Project coordination<p>Documented requirements, analyzed project challenges, prepared technical reports and coordinated team progress.</p></li>
+          <li>Communication<p>Technical writing, business communication, Microsoft Word and PowerPoint</p></li>
+        </ul>
+      </aside>
+    </section>
 
-  <!-- ── CONTACT ── -->
-  <section id="contact" class="contact section">
-    <div class="container">
-      <div class="section-label">05 — Contact</div>
-      <h2 class="section-title">Let's <span>Connect</span></h2>
-      <div class="contact-grid">
-        <div class="contact-info">
-          <p class="contact-intro">Open to internships, collaborative projects, and full-time embedded systems roles. Let's build something great.</p>
-          <div class="contact-details">
-            <a href="mailto:mahendranimse27@gmail.com" class="contact-link">
-              <div class="cl-icon">✉</div>
-              <div>
-                <span class="cl-label">Email</span>
-                <span class="cl-val">mahendranimse27@gmail.com</span>
-              </div>
-            </a>
-            <a href="tel:+919307239065" class="contact-link">
-              <div class="cl-icon">📞</div>
-              <div>
-                <span class="cl-label">Phone</span>
-                <span class="cl-val">+91-9307239065</span>
-              </div>
-            </a>
-            <a href="https://in.linkedin.com/in/mahendra-nimse-1070b222a" target="_blank" class="contact-link">
-              <div class="cl-icon">🔗</div>
-              <div>
-                <span class="cl-label">LinkedIn</span>
-                <span class="cl-val">mahendra-nimse</span>
-              </div>
-            </a>
+    <section id="contact" class="band">
+      <div class="wrap split">
+        <div>
+          <h2>Let’s talk<span>.</span></h2>
+          <p class="lead">I’m open to internships, jobs and collaborations in AI/ML, data science, analytics, embedded systems and IoT.</p>
+          <div class="contacts">
+            <a href="mailto:mahendranimse27@gmail.com"><svg><use href="#mail"/></svg>mahendranimse27@gmail.com</a>
+            <a href="tel:+919307239065"><svg><use href="#phone"/></svg>+91 93072 39065</a>
+            <a href="https://linkedin.com/in/mahendra-nimse-1070b222a" target="_blank" rel="noopener"><svg><use href="#linkedin"/></svg>LinkedIn</a>
+            <a href="https://github.com/mahendranimse27-rgb" target="_blank" rel="noopener"><svg><use href="#code"/></svg>GitHub</a>
           </div>
         </div>
-
-        <form class="contact-form" id="contactForm">
-          <div id="form-msg" class="form-msg"></div>
+        <form id="contactForm" data-delivery="mailto">
           <div class="form-row">
-            <div class="form-group">
-              <label for="name">Name</label>
-              <input type="text" id="name" name="name" placeholder="Your name" required>
-            </div>
-            <div class="form-group">
-              <label for="email">Email</label>
-              <input type="email" id="email" name="email" placeholder="your@email.com" required>
-            </div>
+            <label>Name<input name="name" autocomplete="name" required maxlength="100"></label>
+            <label>Email<input type="email" name="email" autocomplete="email" required maxlength="254"></label>
           </div>
-          <div class="form-group">
-            <label for="subject">Subject</label>
-            <input type="text" id="subject" name="subject" placeholder="What's this about?" required>
-          </div>
-          <div class="form-group">
-            <label for="message">Message</label>
-            <textarea id="message" name="message" rows="5" placeholder="Tell me about the opportunity..." required></textarea>
-          </div>
-          <button type="submit" class="btn-primary" id="submitBtn">
-            <span class="btn-text">Send Message</span>
-            <span class="btn-loader" hidden>Sending…</span>
-          </button>
+          <label>Subject<input name="subject" required maxlength="180"></label>
+          <label>Message<textarea name="message" rows="5" required maxlength="5000"></textarea></label>
+          <button type="submit" class="button primary"><span>Open email app</span> <svg><use href="#arrow"/></svg></button>
+          <p role="status"></p>
         </form>
       </div>
-    </div>
-  </section>
-
-  <!-- ── FOOTER ── -->
-  <footer class="footer">
-    <div class="container">
-      <div class="footer-inner">
-        <p>© 2024 Mahendra Nimse. All rights reserved.</p>
-        <a href="#home" class="back-top">Back to top ↑</a>
-      </div>
-    </div>
+    </section>
+  </main>
+  <footer class="wrap">
+    <p>© <span id="year"></span> Mahendra Nimse</p>
+    <a href="#home">Back to top <svg><use href="#arrow"/></svg></a>
   </footer>
-
-  <script src="js/main.js"></script>
 </body>
 </html>

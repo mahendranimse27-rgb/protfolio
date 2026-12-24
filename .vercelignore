@@ -1,0 +1,15 @@
+node_modules
+.git
+.gitignore
+README.md
+error.html
+images/profile.jpeg
+images/java.png
+images/cpp.png
+.env
+.env.*
+.vercel
+dist
+DEPLOYMENT_GUIDE.md
+.DS_Store
+*.log
